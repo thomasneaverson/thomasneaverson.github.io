@@ -49,7 +49,7 @@
     </ul>
   </section>
 
-  <h2 class="section">Posts</h2>
+  <h2 class="section" id="posts-heading">Posts</h2>
   <div id="posts"></div>
 
   <footer>Updated with Claude.</footer>
@@ -58,14 +58,10 @@
 <script>
   // Newest posts go at the top of this list.
   const posts = [
-    {
-      date: "2026-12-15",
-      title: "Hello world",
-      body: "First post. This page is where I'll put updates, links and anything I'm working on."
-    }
   ];
 
   const el = document.getElementById("posts");
+  if (!posts.length) document.getElementById("posts-heading").hidden = true;
   for (const p of posts) {
     const a = document.createElement("article");
     a.className = "post";
