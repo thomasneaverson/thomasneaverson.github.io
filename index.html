@@ -16,7 +16,11 @@
   header h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
   header p { margin: 0; color: var(--muted); }
   .post { border-top: 1px solid var(--line); padding: 28px 0; }
-  .post:first-of-type { margin-top: 40px; }
+  h2.section { font: 600 13px/1 ui-monospace, Menlo, monospace; text-transform: uppercase;
+               letter-spacing: 0.08em; color: var(--muted); margin: 48px 0 16px; }
+  .wishlist ul { list-style: none; padding: 0; margin: 0; }
+  .wishlist li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .wishlist .note { display: block; color: var(--muted); font-size: 15px; }
   .date { font: 13px/1 ui-monospace, Menlo, monospace; color: var(--muted); }
   .post h2 { font-size: 1.25rem; margin: 8px 0 6px; }
   .post p { margin: 0; }
@@ -31,6 +35,17 @@
     <p>Notes, links and things I'm working on.</p>
   </header>
 
+  <section class="wishlist">
+    <h2 class="section">Wish list</h2>
+    <ul>
+      <li>
+        <a href="https://secure.logitech.com/en-nz/shop/p/mx-master-4">Logitech MX Master 4</a>
+        <span class="note">Mouse with a side scroll wheel and extra buttons</span>
+      </li>
+    </ul>
+  </section>
+
+  <h2 class="section">Posts</h2>
   <div id="posts"></div>
 
   <footer>Updated with Claude.</footer>
