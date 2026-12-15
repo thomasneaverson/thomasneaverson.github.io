@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My page</title>
+<style>
+  :root { --bg:#faf9f6; --fg:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc; --accent:#2f5d50; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --fg:#ecebe6; --muted:#9a9890; --line:#2c2b28; --accent:#8cc5b2; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font: 17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 56px 16px 80px; }
+  header h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  .post { border-top: 1px solid var(--line); padding: 28px 0; }
+  .post:first-of-type { margin-top: 40px; }
+  .date { font: 13px/1 ui-monospace, Menlo, monospace; color: var(--muted); }
+  .post h2 { font-size: 1.25rem; margin: 8px 0 6px; }
+  .post p { margin: 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>My page</h1>
+    <p>Notes, links and things I'm working on.</p>
+  </header>
+
+  <div id="posts"></div>
+
+  <footer>Updated with Claude.</footer>
+</main>
+
+<script>
+  // Newest posts go at the top of this list.
+  const posts = [
+    {
+      date: "2026-12-15",
+      title: "Hello world",
+      body: "First post. This page is where I'll put updates, links and anything I'm working on."
+    }
+  ];
+
+  const el = document.getElementById("posts");
+  for (const p of posts) {
+    const a = document.createElement("article");
+    a.className = "post";
+    a.innerHTML = `<div class="date">${p.date}</div><h2></h2><p></p>`;
+    a.querySelector("h2").textContent = p.title;
+    a.querySelector("p").innerHTML = p.body;
+    el.appendChild(a);
+  }
+</script>
+</body>
+</html>
